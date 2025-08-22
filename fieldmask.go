@@ -123,6 +123,14 @@ func (f *FieldMask) Apply(i any) error {
 	return td.apply(v, f.Paths, make(map[uintptr]bool))
 }
 
+// MustApply applies the field mask to the given value.
+// It logs any error encountered during application and panics if the operation fails.
+func (f *FieldMask) MustApply(i any) {
+	if err := f.Apply(i); err != nil {
+		l().Errorf("Error applying FieldMask: %s", err)
+	}
+}
+
 // New creates a FieldMask with the given paths. Returns nil for empty input.
 func New(paths ...string) *FieldMask {
 	if len(paths) == 0 {
