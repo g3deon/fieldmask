@@ -97,6 +97,16 @@ fmt.Println(mask)
 // Output: FieldMask{Paths: name, profile.age}
 ```
 
+## Development
+
+With [just](https://just.systems); `just` alone lists every recipe.
+
+```sh
+just install   # dependencies
+just check     # format, vet, build and tests, as CI does
+just example   # run examples/basic_usage
+```
+
 ## License
 
 MIT © 2025 G3deon, Inc.
